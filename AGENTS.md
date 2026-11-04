@@ -21,7 +21,7 @@ Swift Package Manager 로 설치한다. 이 SDK 는 **광고 SDK 를 번들하�
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/pointclick-sdk/pointclick-sdk-ios.git", from: "1.0.6")
+    .package(url: "https://github.com/pointclick-sdk/pointclick-sdk-ios.git", from: "1.0.7")
 ]
 ```
 
