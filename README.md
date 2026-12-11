@@ -33,7 +33,7 @@ https://github.com/pointclick-sdk/pointclick-sdk-ios
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/pointclick-sdk/pointclick-sdk-ios.git", from: "1.0.9")
+    .package(url: "https://github.com/pointclick-sdk/pointclick-sdk-ios.git", from: "1.0.10")
 ]
 ```
 
@@ -112,12 +112,12 @@ ATT 권한 요청이 완료된 후 SDK 를 초기화합니다. 다른 SDK 기능
 메인 스레드에서 호출됩니다. (디바이스 정보 수집에 실패하면 오퍼월 광고를 제공할 수 없어 초기화 실패로 처리됩니다.)
 
 > **주의**: `initialize` 는 비동기 동작입니다. `completion` 이 호출되기 전에
-> `setUser`, `show` 등을 호출하면 디바이스 정보(IDFA 등)가 수집되지 않은 상태이므로
+> `show` 로 오퍼월을 열면 디바이스 정보(IDFA 등)가 수집되지 않은 상태이므로
 > 400 Bad Request 에러 및 광고 노출 차단이 발생할 수 있습니다.
-> 반드시 `completion` 의 `.success` 분기 안에서 다음 단계를 진행해야 합니다.
-> (Shortcut 브릿지 등록 `registerWebView` 만은 `completion` 을 기다리지 않고 호출할 수 있습니다.)
+> 오퍼월 표시는 반드시 `completion` 의 `.success` 분기 안에서(또는 그 이후에) 진행해야 합니다.
+> (`setUser` 와 Shortcut 브릿지 등록 `registerWebView` 는 `initialize` 를 호출한 뒤라면 `completion` 을 기다리지 않고 호출할 수 있습니다.)
 
-> **이번 버전에서 변경된 내용**: `completion` 이 결과(`Result`)를 전달하도록 변경되었습니다.
+> **1.0.3 에서 변경된 내용**: `completion` 이 결과(`Result`)를 전달하도록 변경되었습니다.
 > 인자 없이 `initialize(...) { ... }` 로 호출하던 코드는 `initialize(...) { result in switch result { ... } }` 형태로 수정해야 합니다.
 > (Objective-C 는 `completion:^{ ... }` → `completion:^(NSError * _Nullable error) { ... }`)
 
@@ -154,7 +154,7 @@ import PointClickSdk
 PointClick.shared.initialize(appId: "YOUR_APP_ID", userId: "USER_ID") { result in
     switch result {
     case .success:
-        // 초기화 완료 - 이제 registerWebView / show 등 사용 가능
+        // 초기화 완료 - 이제 show 등 사용 가능
         break
     case .failure(let error):
         // 초기화 실패 - IDFA 등 수집 실패로 오퍼월 표시 불가
@@ -175,7 +175,7 @@ PointClick.shared.initialize(appId: "YOUR_APP_ID") { result in
     }
 }
 
-// 선택 파라미터 포함 (completion 생략 가능)
+// 선택 파라미터 포함
 PointClick.shared.initialize(
     appId: "YOUR_APP_ID",
     userId: "USER_ID",
@@ -256,8 +256,7 @@ PointClick.shared.initialize(
 
 **Swift:**
 ```swift
-// 로그인 완료 시 - 반드시 isInitialized 확인 후 호출
-guard PointClick.shared.isInitialized else { return }
+// 로그인 완료 시 (initialize 를 호출한 뒤라면 완료를 기다리지 않아도 됩니다)
 PointClick.shared.setUser(userId: "USER_ID")
 
 // 프로필 정보도 함께 설정
@@ -266,10 +265,8 @@ PointClick.shared.setUser(userId: "USER_ID", gender: .female, birthYear: 1995)
 
 **Objective-C:**
 ```objc
-// 로그인 완료 시 - 반드시 isInitialized 확인 후 호출
-if ([PCPointClick shared].isInitialized) {
-    [[PCPointClick shared] setUserWithUserId:@"USER_ID"];
-}
+// 로그인 완료 시 (initialize 를 호출한 뒤라면 완료를 기다리지 않아도 됩니다)
+[[PCPointClick shared] setUserWithUserId:@"USER_ID"];
 
 // 프로필 정보도 함께 설정
 [[PCPointClick shared] setUserWithUserId:@"USER_ID" gender:PCUserGenderFemale birthYear:1995];
@@ -445,8 +442,7 @@ import PointClickSdk
 PointClick.shared.initialize(appId: "YOUR_APP_ID") { result in
     switch result {
     case .success:
-        // 초기화 완료 - 아직 userId 없으므로 광고 표시 불가
-        // 이 시점부터 setUser 호출 가능
+        // 초기화 완료 - userId 가 설정된 뒤부터 광고 표시 가능
         break
     case .failure(let error):
         // 초기화 실패 - IDFA 등 수집 실패로 오퍼월 표시 불가
@@ -454,14 +450,11 @@ PointClick.shared.initialize(appId: "YOUR_APP_ID") { result in
     }
 }
 
-// 2. 로그인 완료 후
-guard PointClick.shared.isInitialized else {
-    // 아직 초기화 중이면 대기 필요
-    return
-}
+// 2. 로그인 완료 후 (초기화 완료를 기다리지 않아도 됩니다)
 PointClick.shared.setUser(userId: "user123")
 
-// 3. 이제 광고 표시 가능
+// 3. 광고 표시 (초기화가 완료된 뒤여야 합니다)
+guard PointClick.shared.isInitialized else { return }
 let pointClickUI = PointClickUI()
 pointClickUI.show(on: self)
 ```
@@ -474,21 +467,19 @@ pointClickUI.show(on: self)
 [[PCPointClick shared] initializeWithAppId:@"YOUR_APP_ID"
                                 completion:^(NSError * _Nullable error) {
     if (error == nil) {
-        // 초기화 완료 - 아직 userId 없으므로 광고 표시 불가
-        // 이 시점부터 setUser 호출 가능
+        // 초기화 완료 - userId 가 설정된 뒤부터 광고 표시 가능
     } else {
         // 초기화 실패 - 오퍼월 표시 불가
     }
 }];
 
-// 2. 로그인 완료 후
-if (![PCPointClick shared].isInitialized) {
-    // 아직 초기화 중이면 대기 필요
-    return;
-}
+// 2. 로그인 완료 후 (초기화 완료를 기다리지 않아도 됩니다)
 [[PCPointClick shared] setUserWithUserId:@"user123"];
 
-// 3. 이제 광고 표시 가능
+// 3. 광고 표시 (초기화가 완료된 뒤여야 합니다)
+if (![PCPointClick shared].isInitialized) {
+    return;
+}
 PCPointClickUI *ui = [[PCPointClickUI alloc] init];
 [ui showOn:self];
 ```
@@ -502,6 +493,10 @@ PCPointClickUI *ui = [[PCPointClickUI alloc] init];
 > `registerWebView` 는 `initialize` 를 호출한 뒤라면 언제든 부를 수 있습니다.
 > - `completion` 콜백을 기다리지 않아도 됩니다. 초기화 중에 온 Web SDK 의 요청에는 초기화가 끝난 뒤 응답합니다.
 > - `userId` 가 없어도 등록됩니다. 로그인 전에 만든 WebView 에도 **한 번만** 등록하면 되고, 로그인 후에는 `setUser` 만 호출합니다.
+> - `initialize` 를 호출하기 **전에** 부르면 등록되지 않습니다. `initialize` 를 ATT 권한 요청 콜백 안에서 호출한다면, `registerWebView` 와 페이지 로드도 그 뒤에 실행되도록 해 주세요.
+> - 매체가 WebView 에 넣은 유저 스크립트와 메시지 핸들러는 건드리지 않습니다. 등록·해제 순서를 신경 쓰지 않아도 됩니다.
+>
+> 웹 페이지 쪽 연동(스크립트·광고 태그)은 [오퍼월 숏컷 WEB SDK 가이드](https://cauly.atlassian.net/wiki/spaces/PCPublic/pages/1536065538/WEB+SDK) 를 참고하세요.
 
 **Swift:**
 ```swift

@@ -2671,6 +2671,13 @@
       "value": "\"pointClickShortcut\""
     },
     {
+      "filePath": "\/Users\/runner\/work\/pointclick-sdk-ios\/pointclick-sdk-ios\/Sources\/PointClickSdk\/Internal\/Shortcut\/ShortcutScriptHandler.swift",
+      "kind": "StringLiteral",
+      "offset": 1827,
+      "length": 29,
+      "value": "\"window.PointClickSdkInfo = \""
+    },
+    {
       "filePath": "\/Users\/runner\/work\/pointclick-sdk-ios\/pointclick-sdk-ios\/Sources\/PointClickSdk\/PointClickError.swift",
       "kind": "IntegerLiteral",
       "offset": 291,

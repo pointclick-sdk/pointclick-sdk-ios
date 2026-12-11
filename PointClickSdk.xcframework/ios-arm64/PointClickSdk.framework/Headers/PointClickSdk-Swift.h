@@ -404,6 +404,7 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PCPointClick
 - (void)registerWebView:(WKWebView * _Nonnull)webView;
 /// 매체 WebView 에서 Shortcut 브릿지를 해제한다.
 /// ViewController 의 <code>deinit</code> 에서 호출하여 메모리 누수를 방지한다.
+/// SDK 가 등록한 메시지 핸들러와 주입 스크립트만 지우고, 매체가 넣은 유저 스크립트는 그대로 둔다.
 /// \param webView 브릿지를 해제할 WKWebView.
 ///
 - (void)unregisterWebView:(WKWebView * _Nonnull)webView;
