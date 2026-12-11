@@ -395,8 +395,10 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PCPointClick
 - (void)initializeWithAppId:(NSString * _Nonnull)appId userId:(NSString * _Nonnull)userId completion:(void (^ _Nullable)(NSError * _Nullable))completion;
 - (void)initializeWithAppId:(NSString * _Nonnull)appId userId:(NSString * _Nonnull)userId gender:(enum PCUserGender)gender birthYear:(NSInteger)birthYear completion:(void (^ _Nullable)(NSError * _Nullable))completion;
 /// 매체 WebView 에 Shortcut 브릿지를 등록한다.
-/// <code>initialize()</code> 호출 후, URL 로드 전에 호출해야 한다.
-/// 내부적으로 <code>window.PointClickSdkInfo</code> 주입과 <code>pointClickShortcut</code> 메시지 핸들러를 설정한다.
+/// <code>initialize()</code> 호출 후, URL 로드 전에 호출해야 한다. <code>initialize</code> 의 <code>completion</code> 을 기다리지 않아도 되고,
+/// 사용자(<code>userId</code>)가 없어도 등록되므로 로그인 전에 만든 WebView 에도 한 번만 부르면 된다.
+/// 브릿지는 호출 시점의 사용자를 읽으므로 로그인·로그아웃·계정 전환은 <code>setUser</code> / <code>clearUser</code> 만 부르면 반영된다.
+/// 내부적으로 <code>pointClickShortcut</code> 메시지 핸들러(응답형)와 <code>window.PointClickSdkInfo</code> 주입을 설정한다.
 /// \param webView 브릿지를 등록할 WKWebView.
 ///
 - (void)registerWebView:(WKWebView * _Nonnull)webView;
@@ -411,6 +413,7 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PCPointClick
 /// note:
 /// FSNWebView Builder 를 사용하는 내부(FSN) 테스트 앱 전용.
 /// 매체 앱에서 SDK 를 연동할 때는 <code>registerWebView(_:)</code> 를 사용한다.
+/// 이 경로는 스크립트를 만든 시점의 사용자가 고정으로 들어가므로, 사용자가 바뀌면 WebView 를 다시 만들어야 한다.
 ///
 /// returns:
 /// <code>atDocumentStart</code> 타이밍의 WKUserScript. 초기화 전이면 <code>nil</code>.
@@ -424,9 +427,9 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PCPointClick
 - (void)setUserWithUserId:(NSString * _Nonnull)userId gender:(enum PCUserGender)gender birthYear:(NSInteger)birthYear;
 /// 사용자 정보를 초기화합니다.
 /// 로그아웃 시 호출합니다. userId 를 <code>nil</code> 로 리셋하며,
-/// 이후 <code>registerWebView</code> / <code>show</code> 등은 userId 가 없으므로 차단됩니다.
-/// 이미 로드된 WebView 의 <code>window.PointClickSdkInfo</code> 는 자동으로 삭제되지 않으므로,
-/// 매체 앱에서 WebView 를 reload 해야 합니다.
+/// 이후 <code>show</code> 와 숏컷 페이지 열기는 userId 가 없으므로 차단됩니다.
+/// <code>registerWebView</code> 로 등록한 브릿지는 그대로 두어도 됩니다. <code>getSdkInfo</code> 는 사용자 없이 응답하고,
+/// 화면의 숏컷은 Web SDK 가 다시 스캔할 때 지워집니다.
 - (void)clearUser;
 @end
 

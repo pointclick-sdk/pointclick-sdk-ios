@@ -6,15 +6,15 @@
 	<dict>
 		<key>ios-arm64/PointClickSdk.framework/Headers/PointClickSdk-Swift.h</key>
 		<data>
-		eOm3cnem6OOzSwsqu5vyghlr2HQ=
+		aJdp89W+aB6UUIXgugnpxZROdTU=
 		</data>
 		<key>ios-arm64/PointClickSdk.framework/Info.plist</key>
 		<data>
-		UPCP2qB6Kpb23WY3oJyAz8OC/hs=
+		0Phylus4GIUqlXobmzozL9+HvpE=
 		</data>
 		<key>ios-arm64/PointClickSdk.framework/Modules/PointClickSdk.swiftmodule/arm64-apple-ios.abi.json</key>
 		<data>
-		rukE8k7NZ5kTcSP4Q4F8RI84tuE=
+		6HIeUpe/h7cOlBAIfmUNfXp7ZGA=
 		</data>
 		<key>ios-arm64/PointClickSdk.framework/Modules/PointClickSdk.swiftmodule/arm64-apple-ios.package.swiftinterface</key>
 		<data>
@@ -26,7 +26,7 @@
 		</data>
 		<key>ios-arm64/PointClickSdk.framework/Modules/PointClickSdk.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<data>
-		Q7YUz7kN2RO57Eu1U9tL2h5ok+U=
+		zLEYm4M6z7EUiNe1xG3jWGjM9/Y=
 		</data>
 		<key>ios-arm64/PointClickSdk.framework/Modules/PointClickSdk.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<data>
@@ -38,11 +38,11 @@
 		</data>
 		<key>ios-arm64/PointClickSdk.framework/PointClickSdk</key>
 		<data>
-		LDvh3zyNDKZJ2vhGpyikJZ1X4Yk=
+		1GvglJSu1ceFzlad5nb848/DDkc=
 		</data>
 		<key>ios-arm64/PointClickSdk.framework/PointClickSdk_PointClickSdk.bundle/Info.plist</key>
 		<data>
-		pWE/XBYtdGoUXBBUWVgTEld/sqo=
+		3iqlukTppjcP4PL3NhiA7Zvhd9k=
 		</data>
 		<key>ios-arm64/PointClickSdk.framework/PointClickSdk_PointClickSdk.bundle/PrivacyInfo.xcprivacy</key>
 		<data>
@@ -126,15 +126,15 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/Headers/PointClickSdk-Swift.h</key>
 		<data>
-		eOm3cnem6OOzSwsqu5vyghlr2HQ=
+		aJdp89W+aB6UUIXgugnpxZROdTU=
 		</data>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/Info.plist</key>
 		<data>
-		KK5PerkxxTE2XxcghEB3CDSMWJY=
+		gdaKAAErWL2LZBZBQiNHm1bYsWg=
 		</data>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/Modules/PointClickSdk.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		XlvQmfhKbxZpr7pOdnVwG1PI/qE=
+		518S6NuiDd4du+D4+jBhJbG3qSA=
 		</data>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/Modules/PointClickSdk.swiftmodule/arm64-apple-ios-simulator.package.swiftinterface</key>
 		<data>
@@ -146,7 +146,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/Modules/PointClickSdk.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		w4LQ9F3qunbONPSyQRSdhVohBqU=
+		pJ7VthAAYUHD4CfNjNOeGznSGWU=
 		</data>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/Modules/PointClickSdk.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
@@ -154,7 +154,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/Modules/PointClickSdk.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		XlvQmfhKbxZpr7pOdnVwG1PI/qE=
+		518S6NuiDd4du+D4+jBhJbG3qSA=
 		</data>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/Modules/PointClickSdk.swiftmodule/x86_64-apple-ios-simulator.package.swiftinterface</key>
 		<data>
@@ -166,7 +166,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/Modules/PointClickSdk.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		n9c1NTYeX8r3ff3WIDuVv4YuTuk=
+		Wv5uPlDarJ7WGo5Q8+RrQHpKZsI=
 		</data>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/Modules/PointClickSdk.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
@@ -178,11 +178,11 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/PointClickSdk</key>
 		<data>
-		DkrP49E/gWJ1PuJ2dIyTRMIhXWk=
+		N3w5KTE+4cEo3pSmBr7FgUP+5ac=
 		</data>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/PointClickSdk_PointClickSdk.bundle/Info.plist</key>
 		<data>
-		PKyPwlwHVeKjvT+k4WZiKhOKxGg=
+		IjHdDHxRmBpcGcFosNfH7pGc6K4=
 		</data>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/PointClickSdk_PointClickSdk.bundle/PrivacyInfo.xcprivacy</key>
 		<data>
@@ -190,7 +190,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/PointClickSdk_PointClickSdk.bundle/_CodeSignature/CodeDirectory</key>
 		<data>
-		+T09UDKX2oqDyRloMfeRb/DcfNI=
+		bZGr+gfPd5K2UwNSRVPtFGcBGbw=
 		</data>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/PointClickSdk_PointClickSdk.bundle/_CodeSignature/CodeRequirements</key>
 		<data>
@@ -282,7 +282,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/_CodeSignature/CodeResources</key>
 		<data>
-		pwgWlZmOTzxGHtBWHtqjRFAZwz0=
+		MV0QYqAUKGXxO7DENvsQCYA4Iao=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -291,21 +291,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			e4XYN4H9ATY45A3U8PtlZQ7xxKL8i/0WaWuwJirLARI=
+			KoHsKkL26lYATnNvkgo029KMk433JF3YhDwnpzqmszQ=
 			</data>
 		</dict>
 		<key>ios-arm64/PointClickSdk.framework/Info.plist</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			rBxfsR5A5N7quZRyIcDXBTENiwoeURPFNl1qJcJFNoA=
+			pAZUW8HPtAvCuyiDeqSQRDIrqsa5Hom8VtlPauE2gj8=
 			</data>
 		</dict>
 		<key>ios-arm64/PointClickSdk.framework/Modules/PointClickSdk.swiftmodule/arm64-apple-ios.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Ueb3I2Xa1W9hRq+QTQfpcsT2mQK+RYXtlOYhBgLcnFE=
+			2vCLg0eXbnoewBkSDFV3w3pofmTzsvp7HhxvkGhKtGE=
 			</data>
 		</dict>
 		<key>ios-arm64/PointClickSdk.framework/Modules/PointClickSdk.swiftmodule/arm64-apple-ios.package.swiftinterface</key>
@@ -326,7 +326,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			X6qIPpmoW4zKMdvdJktvsY3Rch/EpTytlO35HigpeQw=
+			V1eiv0lNAMYtlj8ZoMvFDXc26MMIWs1JM4uT6dTMQWE=
 			</data>
 		</dict>
 		<key>ios-arm64/PointClickSdk.framework/Modules/PointClickSdk.swiftmodule/arm64-apple-ios.swiftinterface</key>
@@ -347,14 +347,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			I6sEjl84JjpytwLMQu4akpsywA0R6WjaC08+ZyCeZRU=
+			tCiA19lzmbVlfWMmhIRfQLGZFDnA6tAAt0QkawL03rE=
 			</data>
 		</dict>
 		<key>ios-arm64/PointClickSdk.framework/PointClickSdk_PointClickSdk.bundle/Info.plist</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			SNkFSL/fGMihtFBDjdhCAObW4rKGpGIYS+V3bW5/jTo=
+			6mXQ8SlQ6UwhdmtWlxCV6bvKt3bwB75U408pi0orhPg=
 			</data>
 		</dict>
 		<key>ios-arm64/PointClickSdk.framework/PointClickSdk_PointClickSdk.bundle/PrivacyInfo.xcprivacy</key>
@@ -447,21 +447,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			e4XYN4H9ATY45A3U8PtlZQ7xxKL8i/0WaWuwJirLARI=
+			KoHsKkL26lYATnNvkgo029KMk433JF3YhDwnpzqmszQ=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/Info.plist</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ETv9aVaQ8h1JTqkyh4YZVWWnjbOPJ8428boIJ1gd52k=
+			Vw89zpMZ+c81sLWWryDsvVYi60Z6LpIwKpK1S7XCsic=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/Modules/PointClickSdk.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			d4YQ+2GdvnABhRNg4B6O/+285rdQq918zuFLg/h7lfg=
+			4uJkpg7gR/yNBWveOPQnaIe6Yycg7/EmIkmCpYDHpWE=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/Modules/PointClickSdk.swiftmodule/arm64-apple-ios-simulator.package.swiftinterface</key>
@@ -482,7 +482,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Kaz7R9zNg33mzmVjQnVl0UunLLOnnfZhkgMDS/p9wvY=
+			e9qwhYwnh+J55scJIs904/UcFrCPywcsjZ29j4u/j2U=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/Modules/PointClickSdk.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
@@ -496,7 +496,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			d4YQ+2GdvnABhRNg4B6O/+285rdQq918zuFLg/h7lfg=
+			4uJkpg7gR/yNBWveOPQnaIe6Yycg7/EmIkmCpYDHpWE=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/Modules/PointClickSdk.swiftmodule/x86_64-apple-ios-simulator.package.swiftinterface</key>
@@ -517,7 +517,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			VBJoWodNY1fqDs32bjd6kPMxdq6Cf1+AAO3Hyb/JnGw=
+			nC0/s60yu3x5v5s0MuhMxJQIRrbFaDqMk+UsLU6EvBk=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/Modules/PointClickSdk.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
@@ -538,14 +538,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			ZJMX5DfvmhnSkko+tyxhJ+E7L6qQQm1OLqFAmDhqnno=
+			Lnp/UrVluVkHeYTvdWWLycmElWGgqlGnIaHohkn4hKc=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/PointClickSdk_PointClickSdk.bundle/Info.plist</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			K/d+nPWSblUomH4a4Qt5Rhn/fvjvEG+GZteWHefA4SU=
+			rEsZKHawijJemJl/KTdosjFNNYO1XQ9PWNdMJmXv0KI=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/PointClickSdk_PointClickSdk.bundle/PrivacyInfo.xcprivacy</key>
@@ -559,7 +559,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			oClmo0o3gteS4xq91OP+h/sUz5+sBZZyPP1X8w9zFcg=
+			i1hQ472RvNzmuTFv9M3tyZtYB/GdPymh7qnkxi12XrM=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/PointClickSdk.framework/PointClickSdk_PointClickSdk.bundle/_CodeSignature/CodeRequirements</key>
@@ -666,7 +666,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			FlhhFptyvRrKpqojAZYU8as3RAVrcCHcH7sIz5tb86s=
+			td1pagg5elqkyzLeb6gDssLBwKoIdBetMgjbZd105qw=
 			</data>
 		</dict>
 	</dict>

@@ -33,7 +33,7 @@ https://github.com/pointclick-sdk/pointclick-sdk-ios
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/pointclick-sdk/pointclick-sdk-ios.git", from: "1.0.7")
+    .package(url: "https://github.com/pointclick-sdk/pointclick-sdk-ios.git", from: "1.0.8")
 ]
 ```
 
@@ -112,9 +112,10 @@ ATT 권한 요청이 완료된 후 SDK 를 초기화합니다. 다른 SDK 기능
 메인 스레드에서 호출됩니다. (디바이스 정보 수집에 실패하면 오퍼월 광고를 제공할 수 없어 초기화 실패로 처리됩니다.)
 
 > **주의**: `initialize` 는 비동기 동작입니다. `completion` 이 호출되기 전에
-> `setUser`, `registerWebView`, `show` 등을 호출하면 디바이스 정보(IDFA 등)가 수집되지 않은 상태이므로
+> `setUser`, `show` 등을 호출하면 디바이스 정보(IDFA 등)가 수집되지 않은 상태이므로
 > 400 Bad Request 에러 및 광고 노출 차단이 발생할 수 있습니다.
 > 반드시 `completion` 의 `.success` 분기 안에서 다음 단계를 진행해야 합니다.
+> (Shortcut 브릿지 등록 `registerWebView` 만은 `completion` 을 기다리지 않고 호출할 수 있습니다.)
 
 > **이번 버전에서 변경된 내용**: `completion` 이 결과(`Result`)를 전달하도록 변경되었습니다.
 > 인자 없이 `initialize(...) { ... }` 로 호출하던 코드는 `initialize(...) { result in switch result { ... } }` 형태로 수정해야 합니다.
@@ -234,12 +235,12 @@ PointClick.shared.initialize(
 | 구분 | 파라미터 | 설명 |
 |------|---------|------|
 | 필수 | `appId` | 앱 고유 식별자 |
-| 선택* | `userId` | 사용자 고유 식별자. `initialize` 시에는 생략 가능하나, **오퍼월과 Shortcut 사용 전에는 반드시 설정되어 있어야 합니다.** 비로그인 앱은 생략 후 로그인 시 `setUser` 로 설정 |
+| 선택* | `userId` | 사용자 고유 식별자. `initialize` 시에는 생략 가능하나, **오퍼월을 열거나 Shortcut 광고를 노출하기 전에는 반드시 설정되어 있어야 합니다.** 비로그인 앱은 생략 후 로그인 시 `setUser` 로 설정 |
 | 선택 | `gender` | `.male` 또는 `.female` |
 | 선택 | `birthYear` | 출생 연도 (YYYY) |
 | 선택 | `completion` | 초기화 결과 콜백. 성공 시 .success, 실패 시 .failure(error). 항상 메인 스레드에서 호출 |
 
-`*` `userId` 는 초기화 시 생략할 수 있으나, 오퍼월과 Shortcut 을 사용하려면 `initialize` 또는 `setUser` 로 반드시 설정되어 있어야 합니다. 미설정 시 오퍼월/Shortcut 은 에러 로그와 함께 동작하지 않습니다.
+`*` `userId` 는 초기화 시 생략할 수 있으나, 오퍼월을 열거나 Shortcut 광고를 노출하려면 `initialize` 또는 `setUser` 로 반드시 설정되어 있어야 합니다. 미설정 시 오퍼월은 열리지 않고 Shortcut 광고는 노출되지 않습니다. (Shortcut 브릿지 등록 `registerWebView` 는 `userId` 없이도 할 수 있습니다.)
 
 > ATT 권한이 거부되면 오퍼월 광고가 표시되지 않습니다. 리워드 광고 제공을 위해 광고 추적 허용이 필요합니다.
 
@@ -249,8 +250,9 @@ PointClick.shared.initialize(
 
 > `setUser` 는 `initialize` 의 `completion` 콜백이 호출된 후 (`isInitialized == true`) 에만 호출할 수 있습니다.
 > 초기화가 완료되지 않은 상태에서 호출하면 무시됩니다.
-> 이미 `registerWebView` 로 브릿지가 등록된 경우, 사용자 변경을 WebView 에 반영하려면
-> WebView 를 reload 해야 합니다 (Web SDK 가 `window.PointClickSdkInfo` 를 초기 로드 시 캐싱하기 때문).
+> 이미 `registerWebView` 로 브릿지가 등록된 경우, 다시 등록하거나 WebView 를 reload 할 필요가 없습니다.
+> 브릿지는 호출 시점의 사용자를 읽습니다. 화면의 Shortcut 광고는 Web SDK 가 다시 스캔할 때 새 사용자로 그려지므로,
+> `setUser` 를 호출한 뒤 재스캔을 일으켜 주세요 (아래 "Shortcut 브릿지 > 로그인·로그아웃·계정 전환" 참고).
 
 **Swift:**
 ```swift
@@ -287,7 +289,7 @@ PointClick.shared.clearUser()
 [[PCPointClick shared] clearUser];
 ```
 
-> 이미 `registerWebView` 로 브릿지를 등록한 매체 WebView 는, 로그아웃 상태를 반영하려면 매체 앱에서 WebView 를 **reload** 해야 합니다. (SDK 는 매체 소유 WebView 를 자동으로 reload 하지 않습니다. 오퍼월은 로그아웃 전 이미 닫혀 있으므로 해당 없음.)
+> 이미 `registerWebView` 로 브릿지를 등록한 매체 WebView 는 그대로 두어도 됩니다. `clearUser` 뒤에는 Shortcut 의 페이지 열기가 차단되고, Web SDK 가 다시 스캔할 때 화면의 Shortcut 광고가 지워집니다. `clearUser` 를 호출한 뒤 재스캔을 일으켜 주세요 (아래 "Shortcut 브릿지 > 로그인·로그아웃·계정 전환" 참고).
 
 ### 4. UI 표시
 
@@ -439,7 +441,7 @@ userId 없이 SDK 를 먼저 초기화하고, 로그인 완료 후 `setUser` 로
 import PointClickSdk
 
 // 1. 앱 시작 시 초기화 (userId 없이)
-// ⚠️ completion 이 호출되기 전에는 setUser / registerWebView / show 사용 불가
+// ⚠️ completion 이 호출되기 전에는 setUser / show 사용 불가 (registerWebView 는 호출 가능)
 PointClick.shared.initialize(appId: "YOUR_APP_ID") { result in
     switch result {
     case .success:
@@ -497,9 +499,9 @@ PCPointClickUI *ui = [[PCPointClickUI alloc] init];
 
 매체 앱이 소유한 WKWebView에서 PointClick Web SDK(pointclick-web-sdk.js)의 Shortcut 광고를 표시하려면, 해당 WebView에 브릿지를 등록해야 합니다.
 
-> `registerWebView` 호출 전에 다음 조건이 충족되어야 합니다:
-> 1. `initialize`의 `completion` 콜백이 호출된 상태 (초기화 완료)
-> 2. `userId`가 설정된 상태 (`initialize` 시 전달 또는 `setUser` 호출)
+> `registerWebView` 는 `initialize` 를 호출한 뒤라면 언제든 부를 수 있습니다.
+> - `completion` 콜백을 기다리지 않아도 됩니다. 초기화 중에 온 Web SDK 의 요청에는 초기화가 끝난 뒤 응답합니다.
+> - `userId` 가 없어도 등록됩니다. 로그인 전에 만든 WebView 에도 **한 번만** 등록하면 되고, 로그인 후에는 `setUser` 만 호출합니다.
 
 **Swift:**
 ```swift
@@ -516,7 +518,7 @@ class MyViewController: UIViewController {
         view.addSubview(webView)
 
         // 1. 브릿지 등록 (URL 로드 전에 호출)
-        //    userId 가 설정되어 있어야 합니다 (initialize 시 전달 또는 setUser 호출)
+        //    initialize 를 호출한 뒤라면 userId 가 없어도 등록됩니다
         PointClick.shared.registerWebView(webView)
 
         // 2. Web SDK가 포함된 매체 웹페이지 로드
@@ -564,9 +566,28 @@ class MyViewController: UIViewController {
 @end
 ```
 
-> `registerWebView`는 반드시 `initialize` 완료 후, URL 로드 전에 호출해야 합니다.
-> userId 가 설정되어 있지 않으면 에러 로그와 함께 등록이 무시됩니다.
+> `registerWebView`는 반드시 `initialize` 호출 후, URL 로드 전에 호출해야 합니다.
 > `unregisterWebView`는 ViewController의 `deinit`(또는 `dealloc`)에서 호출하여 메모리 누수를 방지합니다.
+
+### 로그인·로그아웃·계정 전환
+
+브릿지는 등록할 때가 아니라 호출되는 순간의 사용자를 사용합니다. WebView 를 만들 때 한 번만 등록하고, 이후에는 `setUser` / `clearUser` 만 호출하면 됩니다. 다시 등록하거나 WebView 를 reload 하지 않습니다.
+
+- 사용자가 없는 동안(로그인 전, `clearUser` 뒤)에는 Shortcut 광고가 노출되지 않고 페이지 열기도 차단됩니다.
+- `setUser` / `clearUser` 를 호출한 **뒤에** Web SDK 가 다시 스캔하도록 해 주세요. 그때 Shortcut 광고가 새 사용자로 그려지거나 지워집니다.
+
+```swift
+// 로그인 완료 시 (계정 전환도 동일)
+PointClick.shared.setUser(userId: "user123")
+webView.evaluateJavaScript("window.dispatchEvent(new Event('focus'))")
+
+// 로그아웃 시
+PointClick.shared.clearUser()
+webView.evaluateJavaScript("window.dispatchEvent(new Event('focus'))")
+```
+
+> 재스캔은 웹 페이지에서 직접 `window.dispatchEvent(new Event('focus'))` 를 호출해도 됩니다. 반드시 네이티브의 `setUser` / `clearUser` 가 끝난 뒤에 호출해야 합니다.
+> 앱이 백그라운드에서 돌아올 때 등 Web SDK 가 스스로 재스캔하는 시점에도 반영됩니다.
 
 ---
 
