@@ -21,7 +21,7 @@ Swift Package Manager 로 설치한다. 이 SDK 는 **광고 SDK 를 번들하�
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/pointclick-sdk/pointclick-sdk-ios.git", from: "1.0.8")
+    .package(url: "https://github.com/pointclick-sdk/pointclick-sdk-ios.git", from: "1.0.9")
 ]
 ```
 
@@ -211,8 +211,8 @@ PointClick.shared.initialize(
 
 비로그인 상태에서 SDK 를 초기화한 앱은, 로그인 완료 후 `setUser` 를 호출하여 사용자를 설정합니다.
 
-> `setUser` 는 `initialize` 의 `completion` 콜백이 호출된 후 (`isInitialized == true`) 에만 호출할 수 있습니다.
-> 초기화가 완료되지 않은 상태에서 호출하면 무시됩니다.
+> `setUser` 는 `initialize` 를 호출한 뒤라면 언제든 호출할 수 있습니다. `completion` 콜백을 기다리지 않아도 됩니다.
+> `initialize` 를 호출하기 전에 부르면 무시됩니다.
 > 이미 `registerWebView` 로 브릿지가 등록된 경우, 사용자 변경을 WebView 에 반영하려면
 > WebView 를 reload 해야 합니다 (Web SDK 가 `window.PointClickSdkInfo` 를 초기 로드 시 캐싱하기 때문).
 

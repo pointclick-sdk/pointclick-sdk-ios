@@ -33,7 +33,7 @@ https://github.com/pointclick-sdk/pointclick-sdk-ios
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/pointclick-sdk/pointclick-sdk-ios.git", from: "1.0.8")
+    .package(url: "https://github.com/pointclick-sdk/pointclick-sdk-ios.git", from: "1.0.9")
 ]
 ```
 
@@ -248,8 +248,8 @@ PointClick.shared.initialize(
 
 비로그인 상태에서 SDK 를 초기화한 앱은, 로그인 완료 후 `setUser` 를 호출하여 사용자를 설정합니다.
 
-> `setUser` 는 `initialize` 의 `completion` 콜백이 호출된 후 (`isInitialized == true`) 에만 호출할 수 있습니다.
-> 초기화가 완료되지 않은 상태에서 호출하면 무시됩니다.
+> `setUser` 는 `initialize` 를 호출한 뒤라면 언제든 호출할 수 있습니다. `completion` 콜백을 기다리지 않아도 됩니다.
+> `initialize` 를 호출하기 전에 부르면 무시됩니다.
 > 이미 `registerWebView` 로 브릿지가 등록된 경우, 다시 등록하거나 WebView 를 reload 할 필요가 없습니다.
 > 브릿지는 호출 시점의 사용자를 읽습니다. 화면의 Shortcut 광고는 Web SDK 가 다시 스캔할 때 새 사용자로 그려지므로,
 > `setUser` 를 호출한 뒤 재스캔을 일으켜 주세요 (아래 "Shortcut 브릿지 > 로그인·로그아웃·계정 전환" 참고).
@@ -441,7 +441,7 @@ userId 없이 SDK 를 먼저 초기화하고, 로그인 완료 후 `setUser` 로
 import PointClickSdk
 
 // 1. 앱 시작 시 초기화 (userId 없이)
-// ⚠️ completion 이 호출되기 전에는 setUser / show 사용 불가 (registerWebView 는 호출 가능)
+// ⚠️ completion 이 호출되기 전에는 show 사용 불가 (setUser / registerWebView 는 호출 가능)
 PointClick.shared.initialize(appId: "YOUR_APP_ID") { result in
     switch result {
     case .success:
