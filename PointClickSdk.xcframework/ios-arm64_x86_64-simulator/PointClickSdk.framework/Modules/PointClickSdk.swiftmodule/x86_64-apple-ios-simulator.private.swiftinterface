@@ -35,12 +35,19 @@ import _SwiftConcurrencyShims
   }
   @objc final public var overrideURL: Foundation.URL?
   final public func initialize(appId: Swift.String, userId: Swift.String? = nil, gender: PointClickSdk.PointClickUserGender? = nil, birthYear: Swift.Int? = nil, completion: ((Swift.Result<Swift.Void, any Swift.Error>) -> Swift.Void)? = nil)
+  final public func initialize(appId: Swift.String, userId: Swift.String? = nil, gender: PointClickSdk.PointClickUserGender? = nil, birthYear: Swift.Int? = nil, isTest: Swift.Bool, completion: ((Swift.Result<Swift.Void, any Swift.Error>) -> Swift.Void)? = nil)
   @objc(initializeWithAppId:) final public func objc_initialize(appId: Swift.String)
   @objc(initializeWithAppId:userId:) final public func objc_initialize(appId: Swift.String, userId: Swift.String)
   @objc(initializeWithAppId:userId:gender:birthYear:) final public func objc_initialize(appId: Swift.String, userId: Swift.String, gender: PointClickSdk.PointClickUserGender, birthYear: Swift.Int)
   @objc(initializeWithAppId:completion:) final public func objc_initialize(appId: Swift.String, completion: (((any Swift.Error)?) -> Swift.Void)?)
   @objc(initializeWithAppId:userId:completion:) final public func objc_initialize(appId: Swift.String, userId: Swift.String, completion: (((any Swift.Error)?) -> Swift.Void)?)
   @objc(initializeWithAppId:userId:gender:birthYear:completion:) final public func objc_initialize(appId: Swift.String, userId: Swift.String, gender: PointClickSdk.PointClickUserGender, birthYear: Swift.Int, completion: (((any Swift.Error)?) -> Swift.Void)?)
+  @objc(initializeWithAppId:isTest:) final public func objc_initialize(appId: Swift.String, isTest: Swift.Bool)
+  @objc(initializeWithAppId:userId:isTest:) final public func objc_initialize(appId: Swift.String, userId: Swift.String, isTest: Swift.Bool)
+  @objc(initializeWithAppId:userId:gender:birthYear:isTest:) final public func objc_initialize(appId: Swift.String, userId: Swift.String, gender: PointClickSdk.PointClickUserGender, birthYear: Swift.Int, isTest: Swift.Bool)
+  @objc(initializeWithAppId:isTest:completion:) final public func objc_initialize(appId: Swift.String, isTest: Swift.Bool, completion: (((any Swift.Error)?) -> Swift.Void)?)
+  @objc(initializeWithAppId:userId:isTest:completion:) final public func objc_initialize(appId: Swift.String, userId: Swift.String, isTest: Swift.Bool, completion: (((any Swift.Error)?) -> Swift.Void)?)
+  @objc(initializeWithAppId:userId:gender:birthYear:isTest:completion:) final public func objc_initialize(appId: Swift.String, userId: Swift.String, gender: PointClickSdk.PointClickUserGender, birthYear: Swift.Int, isTest: Swift.Bool, completion: (((any Swift.Error)?) -> Swift.Void)?)
   @objc final public func registerWebView(_ webView: WebKit.WKWebView)
   @objc final public func unregisterWebView(_ webView: WebKit.WKWebView)
   @objc final public func shortcutUserScript() -> WebKit.WKUserScript?

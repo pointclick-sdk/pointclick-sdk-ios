@@ -386,6 +386,7 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PCPointClick
 @property (nonatomic, readonly) BOOL isInitialized;
 /// 디버그/테스트 용도로 WebView 가 로드할 URL 을 직접 지정합니다.
 /// 설정하면 기본 URL (<code>ad.pointclick.co.kr/v2/front</code>) 대신 이 URL 을 로드합니다.
+/// <code>initialize</code> 의 <code>isTest</code> 보다 우선하며, 넣은 URL 을 그대로 로드합니다(쿼리를 붙이지 않습니다).
 /// <code>nil</code> 로 되돌리면 기본 URL 로 복원됩니다.
 @property (nonatomic, copy) NSURL * _Nullable overrideURL;
 - (void)initializeWithAppId:(NSString * _Nonnull)appId;
@@ -394,6 +395,12 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PCPointClick
 - (void)initializeWithAppId:(NSString * _Nonnull)appId completion:(void (^ _Nullable)(NSError * _Nullable))completion;
 - (void)initializeWithAppId:(NSString * _Nonnull)appId userId:(NSString * _Nonnull)userId completion:(void (^ _Nullable)(NSError * _Nullable))completion;
 - (void)initializeWithAppId:(NSString * _Nonnull)appId userId:(NSString * _Nonnull)userId gender:(enum PCUserGender)gender birthYear:(NSInteger)birthYear completion:(void (^ _Nullable)(NSError * _Nullable))completion;
+- (void)initializeWithAppId:(NSString * _Nonnull)appId isTest:(BOOL)isTest;
+- (void)initializeWithAppId:(NSString * _Nonnull)appId userId:(NSString * _Nonnull)userId isTest:(BOOL)isTest;
+- (void)initializeWithAppId:(NSString * _Nonnull)appId userId:(NSString * _Nonnull)userId gender:(enum PCUserGender)gender birthYear:(NSInteger)birthYear isTest:(BOOL)isTest;
+- (void)initializeWithAppId:(NSString * _Nonnull)appId isTest:(BOOL)isTest completion:(void (^ _Nullable)(NSError * _Nullable))completion;
+- (void)initializeWithAppId:(NSString * _Nonnull)appId userId:(NSString * _Nonnull)userId isTest:(BOOL)isTest completion:(void (^ _Nullable)(NSError * _Nullable))completion;
+- (void)initializeWithAppId:(NSString * _Nonnull)appId userId:(NSString * _Nonnull)userId gender:(enum PCUserGender)gender birthYear:(NSInteger)birthYear isTest:(BOOL)isTest completion:(void (^ _Nullable)(NSError * _Nullable))completion;
 /// 매체 WebView 에 Shortcut 브릿지를 등록한다.
 /// <code>initialize()</code> 호출 후, URL 로드 전에 호출해야 한다. <code>initialize</code> 의 <code>completion</code> 을 기다리지 않아도 되고,
 /// 사용자(<code>userId</code>)가 없어도 등록되므로 로그인 전에 만든 WebView 에도 한 번만 부르면 된다.

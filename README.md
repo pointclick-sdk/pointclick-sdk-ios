@@ -33,7 +33,7 @@ https://github.com/pointclick-sdk/pointclick-sdk-ios
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/pointclick-sdk/pointclick-sdk-ios.git", from: "1.0.10")
+    .package(url: "https://github.com/pointclick-sdk/pointclick-sdk-ios.git", from: "1.0.11")
 ]
 ```
 
@@ -238,11 +238,47 @@ PointClick.shared.initialize(
 | 선택* | `userId` | 사용자 고유 식별자. `initialize` 시에는 생략 가능하나, **오퍼월을 열거나 Shortcut 광고를 노출하기 전에는 반드시 설정되어 있어야 합니다.** 비로그인 앱은 생략 후 로그인 시 `setUser` 로 설정 |
 | 선택 | `gender` | `.male` 또는 `.female` |
 | 선택 | `birthYear` | 출생 연도 (YYYY) |
+| 선택 | `isTest` | 테스트 서버 사용 여부. `true` 면 오퍼월을 테스트 서버에서 엽니다. 생략 시 운영 서버 |
 | 선택 | `completion` | 초기화 결과 콜백. 성공 시 .success, 실패 시 .failure(error). 항상 메인 스레드에서 호출 |
 
 `*` `userId` 는 초기화 시 생략할 수 있으나, 오퍼월을 열거나 Shortcut 광고를 노출하려면 `initialize` 또는 `setUser` 로 반드시 설정되어 있어야 합니다. 미설정 시 오퍼월은 열리지 않고 Shortcut 광고는 노출되지 않습니다. (Shortcut 브릿지 등록 `registerWebView` 는 `userId` 없이도 할 수 있습니다.)
 
 > ATT 권한이 거부되면 오퍼월 광고가 표시되지 않습니다. 리워드 광고 제공을 위해 광고 추적 허용이 필요합니다.
+
+#### 테스트 서버로 연결 (isTest)
+
+연동 테스트를 테스트 서버에서 진행해야 하는 경우 `initialize` 에 `isTest: true` 를 전달합니다. (Android SDK 의 `PointClickAd.init(placementUid, userId, isTest)` 와 같습니다.)
+`isTest` 가 `true` 면 오퍼월을 테스트 서버(`test-ad.pointclick.co.kr`)에서 열고, 생략하거나 `false` 면 운영 서버에서 엽니다.
+
+**Swift:**
+```swift
+PointClick.shared.initialize(appId: "YOUR_TEST_APP_ID", userId: "USER_ID", isTest: true) { result in
+    switch result {
+    case .success:
+        // 초기화 완료 - 오퍼월이 테스트 서버에서 열립니다
+        break
+    case .failure(let error):
+        print("PointClick init failed: \(error)")
+    }
+}
+```
+
+**Objective-C:**
+```objc
+[[PCPointClick shared] initializeWithAppId:@"YOUR_TEST_APP_ID"
+                                    userId:@"USER_ID"
+                                    isTest:YES
+                                completion:^(NSError * _Nullable error) {
+    if (error == nil) {
+        // 초기화 완료 - 오퍼월이 테스트 서버에서 열립니다
+    }
+}];
+```
+
+> - 테스트 서버에서는 테스트 서버용으로 발급받은 `appId` 를 사용해야 합니다.
+> - **출시 빌드에서는 `isTest` 를 반드시 `false` 로 두거나 생략해야 합니다.** (예: `#if DEBUG` 로 분기)
+> - `isTest` 는 처음 초기화할 때 정해집니다. 이미 초기화된 뒤 `initialize` 를 다시 호출해도 바뀌지 않습니다.
+> - Shortcut 광고는 매체 페이지에 넣은 Web SDK 스크립트(운영용/테스트용)에 따라 서버가 정해지며, `isTest` 의 영향을 받지 않습니다.
 
 ### 3. 사용자 설정 (setUser)
 
